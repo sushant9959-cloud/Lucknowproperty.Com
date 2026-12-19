@@ -16,7 +16,7 @@
       items.forEach(p => listings.push({
         id: String(p.id), type: p.type === 'Sale' ? 'Buy' : 'Rent', bhk: p.bhk, area: p.area, society: p.society || 'Society',
         price: Number(p.price) || 0, furnishing: p.furnishing || '', status: p.status || 'Available',
-        photos: (p.photos || []).map(u => CRM + u), availableFrom: p.availableFrom || '', parking: p.parking || '', coords: coordsFor(p.area + ' ' + p.society)
+        photos: (p.photos || []).map(u => CRM + u), availableFrom: p.availableFrom || '', parking: p.parking || '', priceLabel: p.priceLabel || '', size: p.size || '', possession: p.possession || '', propertyType: p.propertyType || '', coords: coordsFor(p.area + ' ' + p.society)
       }));
       render();
     })
@@ -70,8 +70,8 @@
   };
   const open = (it) => {
     item = it; idx = 0;
-    const facts = [['Status', it.status], ['Furnishing', it.furnishing], ['Available from', it.availableFrom], ['Parking', it.parking], ['Reference', it.id]].filter(f => f[1]);
-    overlay.querySelector('#pd-info').innerHTML = `<h3>${esc(it.bhk)} · ${esc(it.area)}</h3><p class="pd-sub">${esc(it.society)}</p><p id="pd-price">₹${new Intl.NumberFormat('en-IN').format(it.price)}${it.type === 'Rent' ? '/month' : ''}</p><ul id="pd-facts">${facts.map(f => `<li><b>${esc(f[0])}</b>${esc(f[1])}</li>`).join('')}</ul><button id="pd-enquire" type="button">Enquire about this property</button>`;
+    const facts = (it.type === 'Buy' ? [['Status', it.status], ['Property type', it.propertyType], ['Area / size', it.size], ['Possession', it.possession], ['Parking', it.parking], ['Reference', it.id]] : [['Status', it.status], ['Furnishing', it.furnishing], ['Available from', it.availableFrom], ['Parking', it.parking], ['Reference', it.id]]).filter(f => f[1]);
+    overlay.querySelector('#pd-info').innerHTML = `<h3>${esc(it.bhk)} · ${esc(it.area)}</h3><p class="pd-sub">${esc(it.society)}</p><p id="pd-price">${it.type === 'Buy' ? esc(it.priceLabel || ('₹' + new Intl.NumberFormat('en-IN').format(it.price))) : '₹' + new Intl.NumberFormat('en-IN').format(it.price) + '/month'}</p><ul id="pd-facts">${facts.map(f => `<li><b>${esc(f[0])}</b>${esc(f[1])}</li>`).join('')}</ul><button id="pd-enquire" type="button">Enquire about this property</button>`;
     show();
     overlay.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -94,6 +94,15 @@
 
   const grid = document.querySelector('#listing-grid');
   const decorate = () => {
+    grid.querySelectorAll('.card').forEach(card => {
+      const ref = (card.querySelector('[data-id]') || {}).dataset;
+      const it = ref && listings.find(x => x.id === ref.id);
+      if (!it || it.type !== 'Buy' || card.dataset.saleFixed) return;
+      card.dataset.saleFixed = '1';
+      const price = card.querySelector('.price'), meta = card.querySelector('.meta');
+      if (price) price.textContent = it.priceLabel || ('₹' + new Intl.NumberFormat('en-IN').format(it.price));
+      if (meta) meta.textContent = [it.society, it.propertyType, it.size].filter(Boolean).join(' · ');
+    });
     grid.querySelectorAll('.card-foot').forEach(foot => {
       if (foot.querySelector('.view-details')) return;
       const enq = foot.querySelector('[data-id]');
