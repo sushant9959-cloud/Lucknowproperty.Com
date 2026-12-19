@@ -2,6 +2,7 @@
   // Real enquiry: opens WhatsApp to SK Properties with the details filled in,
   // and also sends a copy to the owner's email (via FormSubmit).
   const WHATSAPP = '918920717977';
+  const CRM_ENQUIRY_URL = 'https://crm.skpropertieslucknow.com/api/enquiries';
   const EMAIL = 'sushant9959@gmail.com';
   const form = document.querySelector('#enquiry-form');
   if (!form) return;
@@ -38,6 +39,24 @@
       note ? `Requirement: ${note}` : ''
     ].filter(Boolean).join('\n');
     const link = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+
+    // main route: save the enquiry straight into the CRM (it appears as a New Lead)
+    try {
+      const crmMessage = [property !== 'General enquiry' ? `Property: ${property}` : '', note ? `Requirement: ${note}` : ''].filter(Boolean).join('\n') || 'Enquiry from website';
+      fetch(CRM_ENQUIRY_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name, phone,
+          type: current && current.type === 'Buy' ? 'Sale' : 'Rent',
+          message: crmMessage,
+          location: current ? `${current.area}, ${current.society}` : '',
+          propertyType: current ? current.bhk : '',
+          budget: current ? String(current.price) : ''
+        }),
+        keepalive: true
+      }).catch(() => {});
+    } catch (e) { /* WhatsApp and email still work */ }
 
     try {
       fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
