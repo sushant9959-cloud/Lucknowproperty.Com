@@ -1,0 +1,16 @@
+.loc-panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px;box-shadow:0 6px 18px #16483a0d}
+.loc-head h3{margin:0;font:700 18px Georgia,serif;color:var(--ink)}
+.loc-head p{margin:3px 0 12px;font-size:13px;color:var(--muted)}
+.loc-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
+.loc-or{align-self:center;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase}
+.loc-field{display:grid;gap:4px;min-width:160px;font-size:12px;font-weight:700;color:#42544b}
+.loc-field select{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:400 14px Arial,sans-serif}
+.loc-panel #use-current-location{border:1px solid #d2e1d9;border-radius:8px;padding:11px 13px;background:#fff;color:#245848;font:700 13px Arial,sans-serif;cursor:pointer}
+.loc-panel #use-current-location:hover{border-color:#d69a29;background:#fff8eb}
+.loc-actions{display:flex;align-items:center;gap:6px}
+.loc-search{border:0;border-radius:8px;padding:12px 20px;background:var(--gold);color:#fff;font:700 14px Arial,sans-serif;cursor:pointer}
+.loc-search:hover{background:#c78f21}
+.loc-clear{border:0;background:transparent;color:var(--green);font:700 13px Arial,sans-serif;text-decoration:underline;cursor:pointer;padding:12px 6px}
+.loc-status{margin-top:10px;font-size:13px;color:var(--muted)}
+.loc-status strong{color:#266548}
+@media(max-width:720px){.loc-field,.loc-panel #use-current-location,.loc-actions{flex:1 1 100%}.loc-or{display:none}.loc-search{flex:1}}

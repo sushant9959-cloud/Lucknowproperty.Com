@@ -1,0 +1,22 @@
+@media(min-width:901px){
+  .filters{
+    grid-template-columns:minmax(190px,1.25fr) minmax(160px,.8fr) 150px 150px 150px auto;
+  }
+}
+
+.reset-filters{
+  min-height:48px;
+  border:1px solid #b9d2c5;
+  border-radius:8px;
+  padding:10px 15px;
+  background:#fff;
+  color:#285746;
+  font:800 14px Arial,sans-serif;
+  white-space:nowrap;
+  cursor:pointer;
+}
+
+.reset-filters:hover{
+  border-color:#c78a19;
+  background:#fff8eb;
+}
