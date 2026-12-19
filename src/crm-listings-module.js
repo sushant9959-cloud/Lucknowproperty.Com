@@ -5,7 +5,7 @@
   const CENTER = [26.8467, 80.9462]; // Lucknow, used only when an area is not in the known list
   const coordsFor = (text) => {
     const t = String(text || '').toLowerCase();
-    for (const name of Object.keys(localities)) if (t.includes(name.toLowerCase())) return localities[name];
+    for (const name of Object.keys(localities)) if (t.includes(name.toLowerCase().slice(0, 5))) return localities[name]; // tolerant to spelling
     return CENTER;
   };
   fetch(CRM + '/api/public/properties', { cache: 'no-store' })
